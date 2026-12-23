@@ -7,15 +7,48 @@
  *
  * @author minaphilip
  */
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JButton;
+import java.util.Random;
 public class TicTacToe extends javax.swing.JFrame {
-    
+int totalRounds = 1;
+int roundsPlayed = 0;
+
+int xScore = 0;
+int oScore = 0;
+
+String playerSymbol;
+String computerSymbol;
+
+boolean gameOver = false;
+
+Random random = new Random();
+
+JButton[] cells;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TicTacToe.class.getName());
 
-    /**
-     * Creates new form TicTacToe
-     */
+   
     public TicTacToe() {
         initComponents();
+setResizable(false);
+setLocationRelativeTo(null);
+  cells = new JButton[]{
+    jButton1, jButton3, jButton2,
+    jButton6, jButton5, jButton4,
+    jButton9, jButton8, jButton10
+};
+
+    for (int i = 0; i < cells.length; i++) {
+
+        final int index = i;
+
+        cells[i].addActionListener(e -> playerMove(index));
+    }
+
+jButton7.addActionListener(e -> newGame());
+    startGame();
+    
     }
 
     /**
@@ -54,10 +87,10 @@ public class TicTacToe extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel1.setBackground(new java.awt.Color(235, 253, 255));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel2.setBackground(new java.awt.Color(235, 253, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -65,63 +98,72 @@ public class TicTacToe extends javax.swing.JFrame {
         jButton1.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton1.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton1.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 200, 170));
 
         jButton2.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton2.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton2.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton2.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 20, 200, 170));
 
         jButton3.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton3.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton3.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton3.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton3.addActionListener(this::jButton3ActionPerformed);
         jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 20, 200, 170));
 
         jButton4.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton4.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton4.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton4.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton4.addActionListener(this::jButton4ActionPerformed);
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 210, 200, 170));
 
         jButton5.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton5.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton5.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton5.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton5.addActionListener(this::jButton5ActionPerformed);
         jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 210, 200, 170));
 
         jButton6.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton6.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton6.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton6.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton6.addActionListener(this::jButton6ActionPerformed);
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 200, 170));
 
         jButton8.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton8.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton8.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton8.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton8.addActionListener(this::jButton8ActionPerformed);
         jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 400, 200, 170));
 
         jButton9.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton9.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton9.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton9.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton9.addActionListener(this::jButton9ActionPerformed);
         jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 400, 200, 170));
 
         jButton10.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
         jButton10.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton10.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton10.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton10.addActionListener(this::jButton10ActionPerformed);
         jPanel2.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 400, 200, 170));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 730, 610));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 730, 610));
 
-        jPanel3.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel3.setBackground(new java.awt.Color(235, 253, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel4.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel4.setBackground(new java.awt.Color(235, 253, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -143,47 +185,453 @@ public class TicTacToe extends javax.swing.JFrame {
 
         jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 630, 320));
 
-        jPanel5.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel5.setBackground(new java.awt.Color(235, 253, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton7.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
+        jButton7.setFont(new java.awt.Font("Helvetica Neue", 1, 88)); // NOI18N
+        jButton7.setText("New Game");
         jButton7.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton7.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton7.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton7.addActionListener(this::jButton7ActionPerformed);
         jPanel5.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 590, 100));
 
-        jButton11.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
+        jButton11.setFont(new java.awt.Font("Helvetica Neue", 1, 88)); // NOI18N
+        jButton11.setText("Reset");
         jButton11.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton11.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton11.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton11.addActionListener(this::jButton11ActionPerformed);
         jPanel5.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 300, 100));
 
-        jButton12.setFont(new java.awt.Font("Helvetica Neue", 1, 96)); // NOI18N
+        jButton12.setFont(new java.awt.Font("Helvetica Neue", 1, 88)); // NOI18N
+        jButton12.setText("Exit");
         jButton12.setMaximumSize(new java.awt.Dimension(200, 158));
         jButton12.setMinimumSize(new java.awt.Dimension(200, 158));
         jButton12.setPreferredSize(new java.awt.Dimension(200, 158));
+        jButton12.addActionListener(this::jButton12ActionPerformed);
         jPanel5.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 130, 280, 100));
 
         jPanel3.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 340, 630, 240));
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 80, 730, 610));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 130, 730, 610));
 
-        jPanel6.setBackground(new java.awt.Color(0, 153, 153));
+        jPanel6.setBackground(new java.awt.Color(235, 253, 255));
         jPanel6.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 55)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("X , O Game");
         jPanel6.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 0, 410, 80));
 
-        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 0, 630, 80));
+        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 30, 630, 80));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -10, 1430, 760));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    private String askSymbol() {
+
+    String[] options = {"X", "O"};
+
+    int choice = JOptionPane.showOptionDialog(
+        this,
+        "Choose your symbol:",
+        "X-O Game",
+        JOptionPane.DEFAULT_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        options,
+        options[0]
+    );
+
+    if (choice == -1) {
+        return null;
+    }
+
+    return options[choice];
+}
+    private int askRounds() {
+
+    while (true) {
+
+        String input = JOptionPane.showInputDialog(
+            this,
+            "Enter number of rounds:",
+            "New Game",
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (input == null) {
+            return -1;
+        }
+
+        try {
+
+            int rounds = Integer.parseInt(input);
+
+            if (rounds > 0) {
+                return rounds;
+            }
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Enter a number greater than 0"
+            );
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Please enter a valid number"
+            );
+        }
+    }
+}
+    private void startGame() {
+
+    playerSymbol = askSymbol();
+
+    if (playerSymbol == null) {
+        System.exit(0);
+    }
+
+    if (playerSymbol.equals("X")) {
+        computerSymbol = "O";
+    } else {
+        computerSymbol = "X";
+    }
+
+    totalRounds = askRounds();
+
+    if (totalRounds == -1) {
+        System.exit(0);
+    }
+
+    resetScores();
+    resetBoard();
+}
+    private void playerMove(int index) {
+
+    if (gameOver) {
+        return;
+    }
+
+    if (!cells[index].getText().equals("")) {
+        return;
+    }
+
+    cells[index].setText(playerSymbol);
+
+    if (checkWinner()) {
+        return;
+    }
+
+    computerMove();
+
+    checkWinner();
+}
+    private void computerMove() {
+
+    int move = findWinningMove(computerSymbol);
+
+    if (move == -1) {
+        move = findWinningMove(playerSymbol);
+    }
+
+    if (move == -1) {
+
+        int[] emptyCells = new int[9];
+
+        int count = 0;
+
+        for (int i = 0; i < 9; i++) {
+
+            if (cells[i].getText().equals("")) {
+
+                emptyCells[count] = i;
+                count++;
+            }
+        }
+
+        if (count > 0) {
+            move = emptyCells[random.nextInt(count)];
+        }
+    }
+
+    if (move != -1) {
+        cells[move].setText(computerSymbol);
+    }
+}private int findWinningMove(String symbol) {
+
+    for (int i = 0; i < 9; i++) {
+
+        if (cells[i].getText().equals("")) {
+
+            cells[i].setText(symbol);
+
+            boolean wins = getWinner().equals(symbol);
+
+            cells[i].setText("");
+
+            if (wins) {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+}
+private String getWinner() {
+
+    int[][] combinations = {
+
+        {0, 1, 2},
+        {3, 4, 5},
+        {6, 7, 8},
+
+        {0, 3, 6},
+        {1, 4, 7},
+        {2, 5, 8},
+
+        {0, 4, 8},
+        {2, 4, 6}
+    };
+
+    for (int[] c : combinations) {
+
+        String a = cells[c[0]].getText();
+        String b = cells[c[1]].getText();
+        String d = cells[c[2]].getText();
+
+        if (!a.equals("") &&
+            a.equals(b) &&
+            b.equals(d)) {
+
+            return a;
+        }
+    }
+
+    for (JButton cell : cells) {
+
+        if (cell.getText().equals("")) {
+            return "";
+        }
+    }
+
+    return "D";
+}
+private boolean checkWinner() {
+
+    String result = getWinner();
+
+    if (result.equals("")) {
+        return false;
+    }
+
+    gameOver = true;
+    roundsPlayed++;
+
+    if (result.equals("X")) {
+        xScore+=3;
+    }
+
+    if (result.equals("O")) {
+        oScore+=3;
+    }
+
+    updateScore();
+
+    if (result.equals("D")) {
+        oScore++;
+        xScore++;
+        updateScore();
+        JOptionPane.showMessageDialog(this, "It's a Draw!");
+
+    } else if (result.equals(playerSymbol)) {
+
+        JOptionPane.showMessageDialog(this, "You Won!");
+
+    } else {
+
+        JOptionPane.showMessageDialog(this, "Computer Won!");
+    }
+
+    if (roundsPlayed == totalRounds) {
+
+        showFinalResult();
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Starting Round " + (roundsPlayed + 1)
+        );
+
+        resetBoard();
+    }
+
+    return true;
+}
+private void updateScore() {
+
+    jblplayerx.setText(String.valueOf(xScore));
+
+    jblplayero.setText(String.valueOf(oScore));
+}
+private void showFinalResult() {
+
+    int playerScore;
+    int computerScore;
+
+    if (playerSymbol.equals("X")) {
+
+        playerScore = xScore;
+        computerScore = oScore;
+
+    } else {
+
+        playerScore = oScore;
+        computerScore = xScore;
+    }
+
+    String message;
+
+    if (playerScore > computerScore) {
+
+        message = "Congratulations! You Won!";
+
+    } else if (computerScore > playerScore) {
+
+        message = "Computer Won!";
+
+    } else {
+
+        message = "The Game Ended in a Draw!";
+    }
+
+    JOptionPane.showMessageDialog(
+        this,
+        message +
+        "\nYour Score: " + playerScore +
+        "\nComputer Score: " + computerScore
+    );
+}
+private void resetBoard() {
+
+    for (JButton cell : cells) {
+
+        cell.setText("");
+
+    }
+
+    gameOver = false;
+}
+private void resetScores() {
+
+    xScore = 0;
+    oScore = 0;
+    roundsPlayed = 0;
+
+    updateScore();
+}
+private void newGame() {
+
+    String newSymbol = askSymbol();
+
+    if (newSymbol == null) {
+        return;
+    }
+
+    int newRounds = askRounds();
+
+    if (newRounds == -1) {
+        return;
+    }
+
+    playerSymbol = newSymbol;
+
+    if (playerSymbol.equals("X")) {
+        computerSymbol = "O";
+    } else {
+        computerSymbol = "X";
+    }
+
+    totalRounds = newRounds;
+
+    resetScores();
+
+    resetBoard();
+
+    JOptionPane.showMessageDialog(
+        this,
+        "New Game Started!"
+    );
+}
+    private JFrame frame;
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+        // TODO add your handling code here:
+        frame = new JFrame("Exit");
+        if(JOptionPane.showConfirmDialog(frame,"Confirm if you want to exit","Tic Tac Toe",JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION )
+        {
+        System.exit(0);
+        }
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+        // TODO add your handling code here:    
+            resetScores();
+    resetBoard();
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Game Reset!\nTotal Rounds: " + totalRounds
+    );
+    }//GEN-LAST:event_jButton11ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton8ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        // TODO add your handling code here:
+            newGame();
+
+    }//GEN-LAST:event_jButton7ActionPerformed
 
     /**
      * @param args the command line arguments
